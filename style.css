@@ -1,0 +1,938 @@
+/* =========================================================================
+   RESET & VARIABEL TEMA
+   ========================================================================= */
+:root {
+    --bg-main: #0f172a;
+    --bg-card: #1e293b;
+    --bg-elevated: #273549;
+    --border-color: #334155;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-primary: #38bdf8;
+    --accent-secondary: #3b82f6;
+    --accent-school: #10b981;
+    --accent-osn: #f59e0b;
+    --danger: #ef4444;
+    --success: #22c55e;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.55;
+    min-height: 100vh;
+    padding-bottom: 48px;
+}
+
+.hidden,
+.hidden-leg {
+    display: none !important;
+}
+
+/* =========================================================================
+   HEADER, SAKELAR MODE & TAB NAVIGASI
+   ========================================================================= */
+.app-header {
+    background: linear-gradient(180deg, #162238 0%, #0f172a 100%);
+    border-bottom: 1px solid var(--border-color);
+    padding: 20px 16px 16px;
+    text-align: center;
+}
+
+.app-header h1 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #f8fafc;
+    margin-bottom: 4px;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    max-width: 720px;
+    margin: 0 auto 14px;
+}
+
+/* Sakelar Dual-Mode (Untuk Edisi Sekolah + OSN) */
+.track-switcher {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    background: #0b1221;
+    padding: 6px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 10px;
+}
+
+.track-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.track-btn:hover {
+    color: #fff;
+}
+
+#btn-track-school.active {
+    background: var(--accent-school);
+    color: #052e16;
+}
+
+#btn-track-olympiad.active {
+    background: var(--accent-osn);
+    color: #1c1917;
+}
+
+.track-indicator {
+    font-size: 0.84rem;
+    color: #cbd5e1;
+    margin-bottom: 14px;
+}
+
+/* Navigasi 4 Tab Utama */
+.nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.tab-btn {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: #cbd5e1;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+    border-color: var(--accent-primary);
+    color: #fff;
+}
+
+.tab-btn.active {
+    background: var(--accent-secondary);
+    border-color: var(--accent-primary);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25);
+}
+
+.view-section {
+    display: none;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 18px 14px;
+}
+
+.view-section.active {
+    display: block;
+}
+
+/* =========================================================================
+   TAB 1: KONTROL HEATMAP, TATA LETAK & TABEL PERIODIK (SPU)
+   ========================================================================= */
+.heatmap-controls,
+.school-layout-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.heatmap-controls span,
+.school-layout-bar span {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-right: 4px;
+}
+
+.hm-btn,
+.layout-btn {
+    padding: 7px 13px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: #e2e8f0;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.hm-btn:hover,
+.layout-btn:hover {
+    border-color: var(--accent-primary);
+}
+
+.hm-btn.active {
+    background: var(--accent-primary);
+    color: #0f172a;
+    border-color: var(--accent-primary);
+}
+
+.layout-btn.active {
+    background: var(--accent-school);
+    color: #052e16;
+    border-color: var(--accent-school);
+}
+
+.trend-banner {
+    background: var(--bg-card);
+    border-left: 4px solid var(--accent-primary);
+    border-radius: 8px;
+    padding: 11px 15px;
+    font-size: 0.88rem;
+    color: #e2e8f0;
+    margin-bottom: 14px;
+}
+
+.table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.periodic-table {
+    display: grid;
+    grid-template-columns: repeat(18, minmax(54px, 1fr));
+    gap: 4px;
+    min-width: 1020px;
+    margin: 0 auto;
+}
+
+.periodic-table.compact-8 {
+    grid-template-columns: repeat(8, minmax(74px, 1fr));
+    min-width: 610px;
+    max-width: 820px;
+}
+
+.group-header {
+    text-align: center;
+    font-weight: 800;
+    font-size: 0.82rem;
+    color: var(--accent-primary);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 6px 2px;
+}
+
+.gap-marker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #cbd5e1;
+    background: rgba(51, 65, 85, 0.45);
+    border: 1px dashed #475569;
+    border-radius: 6px;
+    padding: 2px;
+}
+
+.element {
+    border-radius: 6px;
+    padding: 4px 5px;
+    min-height: 58px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    color: #0f172a;
+    font-weight: 600;
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+    user-select: none;
+}
+
+.element:hover {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    z-index: 5;
+}
+
+.element.locked-el,
+.gap-marker.locked-el {
+    opacity: 0.2;
+    filter: grayscale(90%);
+    pointer-events: none;
+    cursor: default;
+}
+
+.el-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.64rem;
+    font-weight: 700;
+    opacity: 0.85;
+}
+
+.el-sym {
+    font-size: 1.05rem;
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.1;
+}
+
+.el-name,
+.el-val {
+    font-size: 0.61rem;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.el-val {
+    font-weight: 800;
+}
+
+/* Warna Kategori Unsur SPU */
+.alkali           { background-color: #fca5a5; }
+.alkaline-earth   { background-color: #fdba74; }
+.transition       { background-color: #fde047; }
+.post-transition  { background-color: #86efac; }
+.metalloid        { background-color: #5eead4; }
+.nonmetal         { background-color: #7dd3fc; }
+.halogen          { background-color: #a5b4fc; }
+.noble-gas        { background-color: #d8b4fe; }
+.lanthanide       { background-color: #f9a8d4; }
+.actinide         { background-color: #fda4af; }
+.unknown          { background-color: #cbd5e1; }
+
+/* Legenda SPU */
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 16px;
+    margin-top: 14px;
+    padding: 12px;
+    background: var(--bg-card);
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.leg-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: #e2e8f0;
+}
+
+.leg-color {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+/* =========================================================================
+   TAB 2, 3, 4: ARENA KUIS, SUB-PANEL & SCOREBOARD
+   ========================================================================= */
+.quiz-container {
+    max-width: 920px;
+    margin: 0 auto;
+}
+
+.sub-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.sub-btn {
+    flex: 1;
+    min-width: 200px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: #cbd5e1;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sub-btn.active {
+    background: var(--bg-elevated);
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+}
+
+.sub-panel {
+    display: none;
+}
+
+.sub-panel.active {
+    display: block;
+}
+
+.quiz-settings {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+    background: var(--bg-card);
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 14px;
+}
+
+.setting-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.setting-group label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.setting-group select,
+.calc-input {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: #0f172a;
+    color: #f8fafc;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.setting-group select:focus,
+.calc-input:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+}
+
+/* Scoreboard */
+.scoreboard {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.score-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 10px 12px;
+    text-align: center;
+}
+
+.score-box span {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+}
+
+.score-box strong {
+    font-size: 1.15rem;
+    color: var(--accent-primary);
+}
+
+/* Kartu Soal */
+.question-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+}
+
+.q-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.badge {
+    font-size: 0.73rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.03em;
+}
+
+.badge-track {
+    background: rgba(16, 185, 129, 0.18);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+body.track-olympiad .badge-track {
+    background: rgba(245, 158, 11, 0.18);
+    color: #fcd34d;
+    border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+.badge-type {
+    background: rgba(56, 189, 248, 0.16);
+    color: #7dd3fc;
+}
+
+.badge-topic {
+    background: rgba(148, 163, 184, 0.18);
+    color: #cbd5e1;
+}
+
+.ar-strip {
+    background: #0f172a;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 0.82rem;
+    color: #93c5fd;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.q-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #f8fafc;
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.q-title code {
+    background: #0f172a;
+    padding: 2px 7px;
+    border-radius: 5px;
+    color: #7dd3fc;
+    font-size: 0.95rem;
+}
+
+/* Mini Peta SPU di Soal Tebak Posisi */
+.mini-spu-wrap {
+    overflow-x: auto;
+    margin-bottom: 16px;
+    padding: 8px;
+    background: #0f172a;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.mini-spu {
+    display: grid;
+    gap: 3px;
+    width: max-content;
+    margin: 0 auto;
+}
+
+.mini-cell {
+    background: #334155;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+
+.mini-cell.target-cell {
+    background: #f59e0b;
+    color: #0f172a;
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.8);
+}
+
+/* Tabel Data IE & VSEPR */
+.ie-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 16px;
+    font-size: 0.85rem;
+    background: #0f172a;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.ie-table th,
+.ie-table td {
+    border: 1px solid var(--border-color);
+    padding: 8px 10px;
+    text-align: center;
+}
+
+.ie-table th {
+    background: #162238;
+    color: var(--accent-primary);
+    font-weight: 700;
+}
+
+/* Pilihan Jawaban */
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.option-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: #0f172a;
+    color: #f1f5f9;
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    line-height: 1.4;
+}
+
+.option-btn:hover:not(:disabled) {
+    border-color: var(--accent-primary);
+    background: #17253d;
+}
+
+.opt-key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--bg-card);
+    color: var(--accent-primary);
+    font-weight: 800;
+    font-size: 0.82rem;
+    flex-shrink: 0;
+}
+
+.option-btn.correct {
+    background: rgba(34, 197, 94, 0.2);
+    border-color: var(--success);
+    color: #dcfce7;
+}
+
+.option-btn.correct .opt-key {
+    background: var(--success);
+    color: #052e16;
+}
+
+.option-btn.wrong {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: var(--danger);
+    color: #fee2e2;
+}
+
+.option-btn.wrong .opt-key {
+    background: var(--danger);
+    color: #fff;
+}
+
+/* Kotak Pembahasan */
+.explanation-box {
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+}
+
+.explanation-box.wrong-exp {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: rgba(239, 68, 68, 0.45);
+}
+
+.explanation-box h4 {
+    font-size: 0.92rem;
+    margin-bottom: 6px;
+    color: #6ee7b7;
+}
+
+.explanation-box.wrong-exp h4 {
+    color: #fca5a5;
+}
+
+.explanation-box p {
+    font-size: 0.9rem;
+    color: #e2e8f0;
+    line-height: 1.55;
+}
+
+.quiz-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+}
+
+.shortcut-hint {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.next-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: var(--accent-secondary);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: background 0.18s ease;
+}
+
+.next-btn:hover {
+    background: #2563eb;
+}
+
+/* =========================================================================
+   KARTU LAB & KALKULATOR (TAB 3 & TAB 4)
+   ========================================================================= */
+.lab-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.lab-card h3 {
+    color: var(--accent-primary);
+    margin-bottom: 8px;
+    font-size: 1.15rem;
+}
+
+.lab-card h4 {
+    color: #f8fafc;
+    margin: 16px 0 8px;
+    font-size: 0.98rem;
+}
+
+.lab-card p {
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+}
+
+.calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.calc-result {
+    background: #0f172a;
+    border-left: 4px solid var(--accent-school);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.92rem;
+    color: #f1f5f9;
+    line-height: 1.65;
+}
+
+/* =========================================================================
+   MODAL DETAIL UNSUR SPU
+   ========================================================================= */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.8);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.modal-content {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    max-width: 540px;
+    width: 100%;
+    padding: 22px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.close-btn {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    font-size: 1.6rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    line-height: 1;
+}
+
+.close-btn:hover {
+    color: #fff;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.m-box {
+    width: 68px;
+    height: 68px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: #0f172a;
+    flex-shrink: 0;
+}
+
+.m-title h3 {
+    font-size: 1.35rem;
+    margin-bottom: 2px;
+}
+
+.m-title p {
+    font-size: 0.84rem;
+    color: #cbd5e1;
+}
+
+.m-config code {
+    background: #0f172a;
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: #7dd3fc;
+}
+
+.m-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.stat-card {
+    background: #0f172a;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 10px 12px;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+}
+
+.stat-card strong {
+    font-size: 0.95rem;
+    color: #f8fafc;
+}
+
+.m-body h4 {
+    font-size: 0.9rem;
+    color: var(--accent-primary);
+    margin: 10px 0 4px;
+}
+
+.m-body p {
+    font-size: 0.88rem;
+    color: #cbd5e1;
+    line-height: 1.55;
+}
+
+/* =========================================================================
+   RESPONSIF LAYAR HP & TABLET
+   ========================================================================= */
+@media (max-width: 768px) {
+    .app-header h1 {
+        font-size: 1.32rem;
+    }
+
+    .nav-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .scoreboard {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .options-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .question-card {
+        padding: 15px;
+    }
+
+    .ie-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .shortcut-hint {
+        display: none;
+    }
+
+    .next-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    .m-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-header {
+        flex-direction: column;
+        text-align: center;
+    }
+}
